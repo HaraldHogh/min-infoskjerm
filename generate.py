@@ -93,10 +93,13 @@ def get_dinner_menu():
     cache_file = "menu_cache.json"
     today_str = NOW.strftime("%Y-%m-%d")
     if os.path.exists(cache_file):
-        with open(cache_file, "r", encoding="utf-8") as f:
-            cache = json.load(f)
-            if cache.get("date") == today_str and cache.get("days"):
-                return cache["days"]
+        try:
+            with open(cache_file, "r", encoding="utf-8") as f:
+                cache = json.load(f)
+                if cache.get("date") == today_str and cache.get("days"):
+                    return cache["days"]
+        except (json.JSONDecodeError, OSError):
+            pass
 
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
