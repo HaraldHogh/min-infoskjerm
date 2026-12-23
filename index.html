@@ -122,11 +122,7 @@
   <section class="card">
     <h2>Middagsmeny for 2 personer (neste 5 dager)</h2>
     <div class="menu-grid" id="menu-grid">
-      <div class="menu-card"><div class="menu-day">Dag 1</div><div class="menu-title">Ovnsbakt laks</div><div class="menu-desc">Med poteter, agurksalat og rømme.</div></div>
-      <div class="menu-card"><div class="menu-day">Dag 2</div><div class="menu-title">Kyllingwok</div><div class="menu-desc">Sprø grønnsaker, nudler og soyasaus.</div></div>
-      <div class="menu-card"><div class="menu-day">Dag 3</div><div class="menu-title">Kjøttkaker i brun saus</div><div class="menu-desc">Ertestuing, tyttebær og kokte poteter.</div></div>
-      <div class="menu-card"><div class="menu-day">Dag 4</div><div class="menu-title">Kremet sopppasta</div><div class="menu-desc">Hvitløk, spinat, parmesan og frisk persille.</div></div>
-      <div class="menu-card"><div class="menu-day">Dag 5</div><div class="menu-title">Hjemmelaget fiskesuppe</div><div class="menu-desc">Gulrot, purre, torsk og godt brød.</div></div>
+      <div class="empty">Henter middagsmeny …</div>
     </div>
   </section>
 
@@ -214,6 +210,40 @@
       } catch (_) {}
     }
 
+    async function loadMenu() {
+      const grid = document.getElementById("menu-grid");
+      try {
+        const res = await fetch("menu_cache.json", { cache: "no-store" });
+        if (!res.ok) throw new Error("Kunne ikke hente meny");
+        const cache = await res.json();
+        const menu = Array.isArray(cache.days) ? cache.days.slice(0, 5) : [];
+        if (!menu.length) throw new Error("Ingen meny funnet");
+
+        grid.replaceChildren();
+        for (const item of menu) {
+          const card = document.createElement("div");
+          card.className = "menu-card";
+
+          const day = document.createElement("div");
+          day.className = "menu-day";
+          day.textContent = item.dag || "";
+
+          const title = document.createElement("div");
+          title.className = "menu-title";
+          title.textContent = item.rett || "";
+
+          const description = document.createElement("div");
+          description.className = "menu-desc";
+          description.textContent = item.beskrivelse || "";
+
+          card.append(day, title, description);
+          grid.appendChild(card);
+        }
+      } catch (_) {
+        grid.innerHTML = '<div class="empty">Kunne ikke laste middagsmeny akkurat nå.</div>';
+      }
+    }
+
     async function loadTransport() {
       try {
         const [nesttunId, skiparvikId] = await Promise.all([
@@ -244,6 +274,7 @@
     updateClock();
     loadTransport();
     loadWeather();
+    loadMenu();
   </script>
 </body>
 </html>
