@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="refresh" content="1800">
+  <title>Infoskjerm · Nesttun &amp; Skiparvik</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 24px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      border-bottom: 1px solid #334155;
+      padding-bottom: 12px;
+    }
+    header h1 { font-size: 1.6rem; font-weight: 600; color: #e2e8f0; }
+    .updated { font-size: 1rem; color: #94a3b8; }
+    .grid-top {
+      display: grid;
+      grid-template-columns: 1fr 1fr 0.85fr;
+      gap: 20px;
+    }
+    .card {
+      background: #1e293b;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    }
+    .card h2 {
+      font-size: 1.1rem;
+      color: #38bdf8;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .dep-row {
+      display: grid;
+      grid-template-columns: 48px 1fr 64px 78px;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid #334155;
+      font-size: 1.08rem;
+    }
+    .dep-row:last-child { border-bottom: none; }
+    .line {
+      background: #f59e0b;
+      color: #0f172a;
+      font-weight: 700;
+      border-radius: 8px;
+      text-align: center;
+      padding: 3px 0;
+      font-size: 0.95rem;
+      margin-right: 8px;
+    }
+    .dest { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 8px; }
+    .time { color: #cbd5e1; text-align: right; }
+    .mins { font-weight: 700; color: #4ade80; text-align: right; }
+    .weather-big { font-size: 3.4rem; font-weight: 700; color: #f8fafc; margin: 8px 0; }
+    .weather-sub { font-size: 1.05rem; color: #cbd5e1; line-height: 1.65; }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+    }
+    .menu-card {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .menu-day { font-size: 0.88rem; color: #38bdf8; font-weight: 600; margin-bottom: 6px; text-transform: uppercase; }
+    .menu-title { font-size: 1.04rem; font-weight: 700; margin-bottom: 6px; color: #f8fafc; }
+    .menu-desc { font-size: 0.9rem; color: #94a3b8; line-height: 1.4; }
+    .empty { color: #94a3b8; font-style: italic; }
+    @media (max-width: 900px) {
+      .grid-top { grid-template-columns: 1fr; }
+      .menu-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Nesttun &amp; Skiparvik</h1>
+    <div class="updated" id="updated-text">Laster data … (oppdateres hvert 30. min)</div>
+  </header>
+
+  <section class="grid-top">
+    <div class="card">
+      <h2>Bybanen · Nesttun → sentrum</h2>
+      <div id="bybane-list"><div class="empty">Henter avganger …</div></div>
+    </div>
+
+    <div class="card">
+      <h2>Buss · Skiparvik → Nesttun</h2>
+      <div id="buss-list"><div class="empty">Henter avganger …</div></div>
+    </div>
+
+    <div class="card">
+      <h2>Været i dag (Yr.no)</h2>
+      <div class="weather-big" id="weather-temp">--°C</div>
+      <div class="weather-sub" id="weather-details">
+        Nedbør (6 t): <strong>– mm</strong><br>
+        Vind: <strong>– m/s</strong><br>
+        Forhold: <strong>Henter …</strong>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Middagsmeny for 2 personer (neste 5 dager)</h2>
+    <div class="menu-grid" id="menu-grid">
+      <div class="menu-card"><div class="menu-day">Dag 1</div><div class="menu-title">Ovnsbakt laks</div><div class="menu-desc">Med poteter, agurksalat og rømme.</div></div>
+      <div class="menu-card"><div class="menu-day">Dag 2</div><div class="menu-title">Kyllingwok</div><div class="menu-desc">Sprø grønnsaker, nudler og soyasaus.</div></div>
+      <div class="menu-card"><div class="menu-day">Dag 3</div><div class="menu-title">Kjøttkaker i brun saus</div><div class="menu-desc">Ertestuing, tyttebær og kokte poteter.</div></div>
+      <div class="menu-card"><div class="menu-day">Dag 4</div><div class="menu-title">Kremet sopppasta</div><div class="menu-desc">Hvitløk, spinat, parmesan og frisk persille.</div></div>
+      <div class="menu-card"><div class="menu-day">Dag 5</div><div class="menu-title">Hjemmelaget fiskesuppe</div><div class="menu-desc">Gulrot, purre, torsk og godt brød.</div></div>
+    </div>
+  </section>
+
+  <script>
+    const CLIENT_HEADER = { "ET-Client-Name": "min-infoskjerm-bergen" };
+
+    async function findStopId(query) {
+      const url = `https://api.entur.io/geocoder/v1/autocomplete?text=${encodeURIComponent(query)}&categories=onstreetBus,railStation,tramStation&size=1`;
+      const res = await fetch(url, { headers: CLIENT_HEADER });
+      if (!res.ok) return null;
+      const data = await res.json();
+      return data.features?.[0]?.properties?.id || null;
+    }
+
+    async function fetchDepartures(stopId, directionFilter) {
+      if (!stopId) return [];
+      const query = `
+        query($id: String!) {
+          stopPlace(id: $id) {
+            estimatedCalls(timeRange: 7200, numberOfDepartures: 20) {
+              expectedDepartureTime
+              destinationDisplay { frontText }
+              serviceJourney { journeyPattern { line { publicCode } } }
+            }
+          }
+        }`;
+      const res = await fetch("https://api.entur.io/journey-planner/v3/graphql", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", ...CLIENT_HEADER },
+        body: JSON.stringify({ query, variables: { id: stopId } })
+      });
+      if (!res.ok) return [];
+      const data = await res.json();
+      const calls = data.data?.stopPlace?.estimatedCalls || [];
+      const now = Date.now();
+      const items = [];
+      for (const c of calls) {
+        const dest = c.destinationDisplay?.frontText || "";
+        if (directionFilter && !dest.toLowerCase().includes(directionFilter.toLowerCase())) continue;
+        const dt = new Date(c.expectedDepartureTime);
+        const mins = Math.max(0, Math.round((dt.getTime() - now) / 60000));
+        items.push({
+          line: c.serviceJourney?.journeyPattern?.line?.publicCode || "",
+          dest,
+          time: dt.toLocaleTimeString("nb-NO", { hour: "2-digit", minute: "2-digit" }),
+          mins
+        });
+        if (items.length >= 4) break;
+      }
+      return items;
+    }
+
+    function renderDepartures(elId, items, emptyText) {
+      const el = document.getElementById(elId);
+      if (!items.length) {
+        el.innerHTML = `<div class="empty">${emptyText}</div>`;
+        return;
+      }
+      el.innerHTML = items.map(d => `
+        <div class="dep-row">
+          <span class="line">${d.line}</span>
+          <span class="dest">${d.dest}</span>
+          <span class="time">${d.time}</span>
+          <span class="mins">${d.mins === 0 ? "Nå" : d.mins + " min"}</span>
+        </div>
+      `).join("");
+    }
+
+    async function loadWeather() {
+      try {
+        const res = await fetch("https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=60.317&lon=5.351");
+        if (!res.ok) return;
+        const data = await res.json();
+        const first = data.properties.timeseries[0];
+        const cur = first.data.instant.details;
+        const next6 = first.data.next_6_hours || {};
+        const precip = next6.details?.precipitation_amount ?? 0;
+        const symbol = (next6.summary?.symbol_code || "cloudy").replaceAll("_", " ");
+        document.getElementById("weather-temp").textContent = `${Math.round(cur.air_temperature)}°C`;
+        document.getElementById("weather-details").innerHTML = `
+          Nedbør (6 t): <strong>${precip} mm</strong><br>
+          Vind: <strong>${Number(cur.wind_speed).toFixed(1)} m/s</strong><br>
+          Forhold: <strong>${symbol}</strong>
+        `;
+      } catch (_) {}
+    }
+
+    async function loadTransport() {
+      try {
+        const [nesttunId, skiparvikId] = await Promise.all([
+          findStopId("Nesttun terminal"),
+          findStopId("Skiparvik")
+        ]);
+        let bybane = await fetchDepartures(nesttunId, "Byparken");
+        if (!bybane.length) bybane = await fetchDepartures(nesttunId, "");
+        let buss = await fetchDepartures(skiparvikId, "Nesttun");
+        if (!buss.length) buss = await fetchDepartures(skiparvikId, "");
+        renderDepartures("bybane-list", bybane, "Ingen avganger funnet akkurat nå.");
+        renderDepartures("buss-list", buss, "Ingen avganger funnet akkurat nå.");
+      } catch (_) {
+        renderDepartures("bybane-list", [], "Kunne ikke hente avganger i nettleseren.");
+        renderDepartures("buss-list", [], "Kunne ikke hente avganger i nettleseren.");
+      }
+    }
+
+    function updateClock() {
+      const now = new Date();
+      const stamp = now.toLocaleString("nb-NO", {
+        day: "2-digit", month: "2-digit", year: "numeric",
+        hour: "2-digit", minute: "2-digit"
+      });
+      document.getElementById("updated-text").textContent = `Oppdatert ${stamp} (oppdateres hvert 30. min)`;
+    }
+
+    updateClock();
+    loadTransport();
+    loadWeather();
+  </script>
+</body>
+</html>
